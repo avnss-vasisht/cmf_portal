@@ -657,8 +657,7 @@ body #portalLayoutShell.main-menu-collapsed {
 
 body #mainDataWrapper.content-wrapper,
 body .ccip-dashboard-host,
-body .ccip-dashboard,
-body .reports-workspace {
+body .ccip-dashboard {
     padding: 0 !important;
     background: transparent !important;
     border: 0 !important;

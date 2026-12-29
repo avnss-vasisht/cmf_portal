@@ -39,7 +39,6 @@ public sealed class CmfAssistantUnifiedConfig
     public string FeedbackStoragePath { get; set; }
     public int MaxFewShotExamples { get; set; }
 
-    public string PythonExecutable { get; set; }
     public string SyncfusionLicenseKey { get; set; }
 
     public int ScaleMax { get; set; }
@@ -248,12 +247,6 @@ public static class CmfAssistantConfigService
                 if (providers.Count > 0) config.HsdProviderOrder = providers;
             }
 
-            IDictionary reports = root["reports"] as IDictionary;
-            if (reports != null)
-            {
-                config.PythonExecutable = ReadString(reports, "pythonExecutable", config.PythonExecutable);
-            }
-
             IDictionary ui = root["ui"] as IDictionary;
             if (ui != null)
             {
@@ -436,7 +429,6 @@ public static class CmfAssistantConfigService
             FeedbackMemoryEnabled = true,
             FeedbackStoragePath = "~/App_Data/cmf-feedback-memory.json",
             MaxFewShotExamples = 4,
-            PythonExecutable = "python",
             SyncfusionLicenseKey = string.Empty,
             ScaleMax = 4,
             Formula = "Overall Score = (S * 0.30) + (O * 0.15) + (D * 0.10) + (B * 0.30) + (RVP * 0.15)",

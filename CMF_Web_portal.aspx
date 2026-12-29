@@ -21,7 +21,7 @@
 
     <!-- Bootstrap JS -->
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
-    <!-- ECharts for Reports & Analytics charts -->
+    <!-- ECharts for Ask CMF Pulse Trend Graph charts -->
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
     <script src="Scripts/cmf-chart-export.js?v=7"></script>
     
@@ -2380,12 +2380,6 @@
 
 .cmf-rec-quality-line span { color: #5d7289; }
 .cmf-rec-quality-line strong { color: #0f5ea8; font-size: 18px; }
-
-.reports-format-textarea.is-readonly {
-    background: #f8fbff;
-    color: #263b50;
-    cursor: default;
-}
 
 .cmf-rec-score-list {
     display: flex;
@@ -9782,15 +9776,6 @@ td:nth-child(odd), th:nth-child(odd) {
         font-weight: 600;
     }
 
-    .reports-workspace {
-        padding: 12px 0 24px;
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        min-height: 0;
-    }
-
-    .reports-workspace .portal-tab-hero,
     .config-rules-workspace .portal-tab-hero {
         padding: 0;
         border: 0;
@@ -9798,88 +9783,12 @@ td:nth-child(odd), th:nth-child(odd) {
         box-shadow: none;
     }
 
-    .reports-workspace .portal-surface-card,
     .config-rules-workspace .portal-surface-card {
         border: 0;
         border-radius: 0;
         background: transparent;
         padding: 0;
         box-shadow: none;
-    }
-
-    .reports-assistant-card {
-        display: flex;
-        flex-direction: column;
-        min-height: 420px;
-        border: 1px solid #cfe2f3 !important;
-        border-radius: 14px !important;
-        background: linear-gradient(180deg, #ffffff 0%, #f4fbff 100%) !important;
-        padding: 18px !important;
-        box-shadow: 0 16px 36px rgba(15, 63, 89, 0.10) !important;
-    }
-
-    .reports-assistant-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-bottom: 12px;
-    }
-
-    .reports-card-title {
-        margin: 0;
-        color: #103a5c;
-        font-size: 19px;
-        font-weight: 900;
-    }
-
-    .reports-card-subtitle {
-        margin-top: 4px;
-        color: #5c7087;
-        font-size: 12px;
-    }
-
-    .reports-chat-example {
-        max-width: 80%;
-        padding: 10px 12px;
-        border-radius: 8px;
-        white-space: pre-wrap;
-        font-size: 13px;
-        line-height: 1.4;
-        background: #eef4fb;
-        color: #12344d;
-        border: 1px solid #d6e2ef;
-    }
-
-    .reports-chat-log {
-        flex: 1 1 auto;
-        overflow: auto;
-        border: 1px solid #d6e8f5;
-        border-radius: 12px;
-        background: linear-gradient(180deg, #fbfdff 0%, #f4faff 100%);
-        padding: 14px;
-        margin-bottom: 12px;
-        min-height: 260px;
-        max-height: 420px;
-    }
-
-    .reports-prompt-row {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-        flex-shrink: 0;
-    }
-
-    .reports-prompt-input {
-        flex: 1;
-        min-width: 220px;
-        border: 1px solid #c8d9ea;
-        border-radius: 10px;
-        padding: 10px 12px;
-        font-size: 13px;
-        color: #18324a;
-        background: #ffffff;
     }
 
     .cmf-pending-grid-wrap {
@@ -10635,46 +10544,6 @@ td:nth-child(odd), th:nth-child(odd) {
     .milestone-progress-yellow { background: linear-gradient(135deg, #facc15 0%, #ca8a04 100%); color: #3f2f05; }
     .milestone-progress-green { background: linear-gradient(135deg, #22c55e 0%, #15803d 100%); }
     .milestone-progress-neutral { background: linear-gradient(135deg, #64748b 0%, #334155 100%); }
-
-    .reports-format-card {
-        flex-shrink: 0;
-        padding-top: 4px !important;
-    }
-
-    .reports-format-title {
-        margin: 0 0 4px;
-        color: #0f3554;
-        font-size: 17px;
-        font-weight: 800;
-    }
-
-    .reports-format-subtitle {
-        color: #45627d;
-        font-size: 12px;
-        margin-bottom: 10px;
-    }
-
-    .reports-format-textarea {
-        width: 100%;
-        min-height: 172px;
-        border: 1px solid #d8e3ee;
-        border-radius: 8px;
-        padding: 12px;
-        color: #18324a;
-        background: #ffffff;
-        font-family: Consolas, 'Courier New', monospace;
-        font-size: 12px;
-        line-height: 1.45;
-        resize: vertical;
-    }
-
-    .reports-format-actions {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        align-items: center;
-        margin-top: 10px;
-    }
 
     .issue-row-actions {
         display: flex;
@@ -19883,16 +19752,7 @@ td:nth-child(odd), th:nth-child(odd) {
         function focusReportsAssistant(promptText) {
             if (typeof openCmfPulseDrawer === 'function') {
                 openCmfPulseDrawer(promptText || '');
-                return false;
             }
-            var reportsLink = document.getElementById('lnkNavReports');
-            var input = document.getElementById('reportsPromptInput');
-            if (input) {
-                input.value = promptText || input.value || '';
-                input.focus();
-                return false;
-            }
-            if (reportsLink) reportsLink.click();
             return false;
         }
 
@@ -19918,269 +19778,6 @@ td:nth-child(odd), th:nth-child(odd) {
             return false;
         }
 
-        function appendReportsChatMessage(role, text, imageUrl, reportUrl) {
-            var chatLog = document.getElementById('reportsChatLog');
-            if (!chatLog) {
-                return;
-            }
-
-            var messageRow = document.createElement('div');
-            messageRow.style.display = 'flex';
-            messageRow.style.justifyContent = role === 'user' ? 'flex-end' : 'flex-start';
-            messageRow.style.marginBottom = '10px';
-
-            var bubble = document.createElement('div');
-            bubble.style.maxWidth = '80%';
-            bubble.style.padding = '10px 12px';
-            bubble.style.borderRadius = '10px';
-            bubble.style.whiteSpace = 'pre-wrap';
-            bubble.style.fontSize = '13px';
-            bubble.style.lineHeight = '1.4';
-
-            if (role === 'user') {
-                bubble.style.background = '#0068b5';
-                bubble.style.color = '#fff';
-                bubble.textContent = text || '';
-            } else {
-                bubble.style.background = '#eef4fb';
-                bubble.style.color = '#12344d';
-                bubble.style.border = '1px solid #d6e2ef';
-                bubble.style.whiteSpace = 'normal';
-                var markdownHtml = renderMarkdown(text || '');
-                bubble.innerHTML = markdownHtml;
-                bubble.className = 'markdown-content';
-            }
-            messageRow.appendChild(bubble);
-            chatLog.appendChild(messageRow);
-
-            if (role !== 'user' && imageUrl) {
-                var imageWrap = document.createElement('div');
-                imageWrap.style.margin = '6px 0 12px 0';
-                var image = document.createElement('img');
-                image.src = imageUrl;
-                image.alt = 'Generated analytics chart';
-                image.style.maxWidth = '100%';
-                image.style.border = '1px solid #d6e2ef';
-                image.style.borderRadius = '8px';
-                image.style.background = '#fff';
-                imageWrap.appendChild(image);
-                chatLog.appendChild(imageWrap);
-            }
-
-            if (role !== 'user' && reportUrl) {
-                var linkWrap = document.createElement('div');
-                linkWrap.style.margin = '0 0 12px 0';
-                var link = document.createElement('a');
-                link.href = reportUrl;
-                link.target = '_blank';
-                link.textContent = 'Download generated report';
-                link.style.fontSize = '13px';
-                linkWrap.appendChild(link);
-                chatLog.appendChild(linkWrap);
-            }
-
-            chatLog.scrollTop = chatLog.scrollHeight;
-        }
-
-        function sendReportsPrompt() {
-            var input = document.getElementById('reportsPromptInput');
-            var sendButton = document.getElementById('reportsPromptSend');
-            if (!input || !sendButton) {
-                return;
-            }
-
-            var prompt = (input.value || '').trim();
-            if (!prompt) {
-                return;
-            }
-
-            appendReportsChatMessage('user', prompt);
-            input.value = '';
-            sendButton.disabled = true;
-            sendButton.textContent = 'Running...';
-
-            var payload = {
-                prompt: prompt,
-                platform: getCurrentPlatformValue()
-            };
-
-            fetch('CMF_Web_portal.aspx/GetReportsAssistantResponse', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json; charset=utf-8'
-                },
-                body: JSON.stringify(payload)
-            })
-            .then(function (response) {
-                return response.json();
-            })
-            .then(function (data) {
-                var result = data && data.d ? data.d : data;
-                if (!result || result.Success !== true) {
-                    appendReportsChatMessage('assistant', (result && result.Message) ? result.Message : 'Unable to process this analytics request right now.');
-                    return;
-                }
-
-                appendReportsChatMessage('assistant', result.Message || 'Completed.', result.ImageUrl || '', result.ReportUrl || '');
-            })
-            .catch(function () {
-                appendReportsChatMessage('assistant', 'Error while calling reports assistant service.');
-            })
-            .finally(function () {
-                sendButton.disabled = false;
-                sendButton.textContent = 'Send';
-            });
-        }
-
-        function sendReportsQuickPrompt(prompt) {
-            var input = document.getElementById('reportsPromptInput');
-            if (!input) {
-                return;
-            }
-
-            input.value = prompt;
-            sendReportsPrompt();
-        }
-
-        function saveReportsFormatTemplate() {
-            try {
-                var textarea = document.getElementById('reportsFormatTemplate');
-                if (textarea && textarea.readOnly) {
-                    showPortalToast('Click Edit format before saving changes.');
-                    return;
-                }
-                var payload = { template: textarea ? (textarea.value || '') : '', platform: '', fileName: 'manual-template.md' };
-                fetch('CMF_Web_portal.aspx/SaveReportsTemplate', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-                    body: JSON.stringify(payload)
-                })
-                .then(function (r) { return r.json(); })
-                .then(function (data) {
-                    var res = data && data.d ? data.d : data;
-                    if (res && res.Success) {
-                        setReportsTemplateEditMode(false);
-                        showPortalToast('Report format saved to server.');
-                    } else {
-                        showPortalToast('Failed to save template: ' + (res && res.Message ? res.Message : 'unknown'));
-                    }
-                })
-                .catch(function () { showPortalToast('Failed to save report template.'); });
-            } catch (ignore) {
-                showPortalToast('Failed to save report template.');
-            }
-        }
-
-        function generateReportsFromTemplate() {
-            // Request server to generate using the saved global template across all CMF data.
-            var payload = { platform: '' };
-            var btn = document.querySelector('.reports-format-actions button[onclick*="generateReportsFromTemplate"]');
-            if (btn) { btn.disabled = true; btn.textContent = 'Generating...'; }
-            fetch('CMF_Web_portal.aspx/GenerateReportFromTemplate', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json; charset=utf-8' },
-                body: JSON.stringify(payload)
-            })
-            .then(function (r) { return r.json(); })
-            .then(function (data) {
-                var res = data && data.d ? data.d : data;
-                if (!res || res.Success !== true) {
-                    appendReportsChatMessage('assistant', (res && res.Message) ? res.Message : 'Unable to generate report from template.');
-                } else {
-                    appendReportsChatMessage('assistant', res.Message || 'Report generated.', res.ImageUrl || '', res.ReportUrl || '');
-                }
-            })
-            .catch(function () { appendReportsChatMessage('assistant', 'Error while generating report from template.'); })
-            .finally(function () { if (btn) { btn.disabled = false; btn.textContent = 'Generate from format'; } });
-        }
-
-        function uploadReportsFormat(event) {
-            var file = event && event.target && event.target.files && event.target.files[0];
-            if (!file) return;
-            var label = document.getElementById('reportsFormatName');
-            var reader = new FileReader();
-            reader.onload = function () {
-                var content = reader.result || '';
-                var payload = { template: content, platform: '', fileName: file.name };
-                fetch('CMF_Web_portal.aspx/SaveReportsTemplate', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-                    body: JSON.stringify(payload)
-                })
-                .then(function (r) { return r.json(); })
-                .then(function (data) {
-                    var res = data && data.d ? data.d : data;
-                    if (res && res.Success) {
-                        var textarea = document.getElementById('reportsFormatTemplate');
-                        if (textarea) { textarea.value = content; }
-                        setReportsTemplateEditMode(false);
-                        if (label) { label.style.display = 'inline'; label.textContent = file.name + ' uploaded'; }
-                        showPortalToast('Report template uploaded to server.');
-                    } else {
-                        showPortalToast('Failed to upload template: ' + (res && res.Message ? res.Message : 'unknown'));
-                    }
-                })
-                .catch(function () { showPortalToast('Failed to upload report template.'); });
-            };
-            reader.readAsText(file);
-        }
-
-        function initReportsFormatTemplate() {
-            try {
-                var textarea = document.getElementById('reportsFormatTemplate');
-                setReportsTemplateEditMode(false);
-                // Try load server-saved template first
-                fetch('CMF_Web_portal.aspx/GetSavedTemplate', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-                    body: JSON.stringify({ platform: getCurrentPlatformValue() })
-                })
-                .then(function (r) { return r.json(); })
-                .then(function (data) {
-                    var res = data && data.d ? data.d : data;
-                    if (res && res.Success && textarea) {
-                        textarea.value = res.Message || textarea.value;
-                        setReportsTemplateEditMode(false);
-                        return;
-                    }
-                    var saved = localStorage.getItem('cmf.reports.formatTemplate');
-                    if (textarea && saved) { textarea.value = saved; }
-                })
-                .catch(function () {
-                    var saved = localStorage.getItem('cmf.reports.formatTemplate');
-                    if (textarea && saved) { textarea.value = saved; }
-                });
-            } catch (ignore) {
-            }
-        }
-
-        function setReportsTemplateEditMode(isEditing) {
-            var textarea = document.getElementById('reportsFormatTemplate');
-            var editBtn = document.getElementById('reportsFormatEditBtn');
-            var saveBtn = document.getElementById('reportsFormatSaveBtn');
-            if (textarea) {
-                textarea.readOnly = !isEditing;
-                textarea.classList.toggle('is-readonly', !isEditing);
-            }
-            if (editBtn) editBtn.style.display = isEditing ? 'none' : '';
-            if (saveBtn) saveBtn.disabled = !isEditing;
-        }
-
-        function bindReportsPromptEnterHandler() {
-            var input = document.getElementById('reportsPromptInput');
-            if (!input || input.dataset.boundEnter === '1') {
-                return;
-            }
-
-            input.addEventListener('keydown', function (event) {
-                if (event.key === 'Enter' && !event.shiftKey) {
-                    event.preventDefault();
-                    sendReportsPrompt();
-                }
-            });
-            input.dataset.boundEnter = '1';
-        }
-
         function getCollapsibleConfig() {
             return {
                 mainMenu: {
@@ -20189,13 +19786,8 @@ td:nth-child(odd), th:nth-child(odd) {
                     defaultCollapsed: true,
                     containerId: 'mainMenuSidebar',
                     shellId: 'portalLayoutShell',
-                    reopenButtonId: 'mainMenuReopenBtn'
-                },
-                issueFilters: {
-                    bodyId: 'issueTopFilterBody',
-                    buttonId: 'issueFiltersToggleBtn',
-                    storageKey: 'cmf.collapsible.issueFilters.inline',
-                    defaultCollapsed: false
+                    reopenButtonId: 'mainMenuReopenBtn',
+                    storageKey: 'cmf.ui.mainMenuCollapsed'
                 }
             };
         }
@@ -25193,12 +24785,6 @@ td:nth-child(odd), th:nth-child(odd) {
             if (pendingActive) filterCmfPendingRows();
         }
 
-        function isReportsViewActive() {
-            var activeViewTitle = document.getElementById(window.CMF_PORTAL.ids.activeViewTitle);
-            var text = activeViewTitle ? (activeViewTitle.textContent || activeViewTitle.innerText || '') : '';
-            return text.toLowerCase().indexOf('report') >= 0;
-        }
-
         document.addEventListener('DOMContentLoaded', function () {
             window.CMF_PORTAL.currentPlatform = getCurrentPlatformValue();
             window.CMF_PORTAL.currentDashboardPlatform = '<%= ResolveDashboardPlatformSelection() %>';
@@ -25215,10 +24801,6 @@ td:nth-child(odd), th:nth-child(odd) {
             var issueGrid = document.getElementById(window.CMF_PORTAL.ids.overallRequestDetails);
             if (isElementVisible(issueGrid)) {
                 setTimeout(function () { syncIssueHorizontalScroll(0); }, 60);
-            }
-            if (isReportsViewActive()) {
-                bindReportsPromptEnterHandler();
-                initReportsFormatTemplate();
             }
             initCollapsibleSections();
             initMainMenuTooltips();
@@ -25256,10 +24838,6 @@ td:nth-child(odd), th:nth-child(odd) {
                 var issueGrid = document.getElementById(window.CMF_PORTAL.ids.overallRequestDetails);
                 if (isElementVisible(issueGrid)) {
                     setTimeout(function () { syncIssueHorizontalScroll(0); }, 60);
-                }
-                if (isReportsViewActive()) {
-                    bindReportsPromptEnterHandler();
-                    initReportsFormatTemplate();
                 }
                 initCollapsibleSections();
                 initMainMenuTooltips();
@@ -30665,7 +30243,6 @@ Submit
                             <asp:LinkButton ID="lnkNavCmfSummary" runat="server" CssClass="portal-nav-link" OnClick="btnShowGridView3_Click" Visible="false"><i class="fas fa-table-list" aria-hidden="true"></i><span>CMF Summary</span></asp:LinkButton>
                             <asp:LinkButton ID="lnkNavIssueList" runat="server" CssClass="portal-nav-link" OnClick="btnShowGridView1_Click" aria-label="Issue List" ToolTip="Issue List"><i class="fas fa-fire" aria-hidden="true"></i><span>Issue List</span></asp:LinkButton>
                             <asp:LinkButton ID="lnkNavPendingList" runat="server" CssClass="portal-nav-link" OnClick="btnShowGridView4_Click" aria-label="CMF Pending List" ToolTip="CMF Pending List"><i class="fas fa-hourglass-half" aria-hidden="true"></i><span>CMF Pending</span></asp:LinkButton>
-                            <asp:LinkButton ID="lnkNavReports" runat="server" CssClass="portal-nav-link" OnClick="btnShowGridView8_Click" Visible="false" aria-label="Reports and Analytics" ToolTip="Reports and Analytics"><i class="fas fa-chart-line" aria-hidden="true"></i><span>Reports &amp; Analytics</span></asp:LinkButton>
                             <asp:LinkButton ID="lnkNavConfigRules" runat="server" CssClass="portal-nav-link" OnClick="btnShowGridView9_Click" Visible="false"><i class="fas fa-sliders-h" aria-hidden="true"></i><span>Rules</span></asp:LinkButton>
                         </div>
                     </aside>
@@ -31411,75 +30988,6 @@ Submit
                             </script>
                         </asp:Panel>
 
-                        <asp:Panel ID="reportsPlaceholderPanel" runat="server" Visible="false" CssClass="portal-tab-shell">
-                            <div class="portal-tab-hero">
-                                <div class="portal-tab-eyebrow">Reports</div>
-                                <h2 class="portal-tab-title">Reports &amp; Analytics</h2>
-                                <p class="portal-tab-desc">
-                                    Statistics view is currently disabled. This tab is reserved for finalized report content.
-                                </p>
-                            </div>
-                        </asp:Panel>
-
-                        <!-- ================================================================
-                             REPORTS & ANALYTICS PANEL
-                        ================================================================ -->
-                        <div id="analyticsPanel" runat="server" visible="false" class="portal-tab-shell reports-workspace">
-
-                            <div class="portal-tab-hero">
-                                <div class="portal-tab-eyebrow">Reports</div>
-                                <h2 class="portal-tab-title">Reports &amp; Analytics</h2>
-                                <p class="portal-tab-desc">Ask data questions, generate charts, and create repeatable CMF reports from the live portal data.</p>
-                            </div>
-
-                            <div class="portal-surface-card reports-assistant-card">
-                                <div class="reports-assistant-head">
-                                    <div>
-                                        <div class="reports-card-title">AI Reports Assistant</div>
-                                        <div class="reports-card-subtitle">Ask data questions, generate Plotly charts, and create reports from live CMF data.</div>
-                                    </div>
-                                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                                        <!-- Quick chart/report actions removed per request -->
-                                    </div>
-                                </div>
-
-                                <div id="reportsChatLog" class="reports-chat-log">
-                                    <div style="display:flex; justify-content:flex-start; margin-bottom:10px;">
-                                        <div class="reports-chat-example">
-                                            Ask me things like:\n- "Show status distribution chart"\n- "Give open versus closed trend"\n- "Generate issue report csv"
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="reports-prompt-row">
-                                    <input id="reportsPromptInput" type="text" placeholder="Type your analytics prompt..." class="reports-prompt-input" />
-                                    <button id="reportsPromptSend" type="button" class="modern-button" onclick="sendReportsPrompt()">Send</button>
-                                </div>
-                            </div>
-
-                            <div class="portal-surface-card reports-format-card">
-                                <h3 class="reports-format-title">Report Format Template</h3>
-                                <div class="reports-format-subtitle">Define the structure once; the assistant can populate it from live CMF data when you generate a report.</div>
-                                <textarea id="reportsFormatTemplate" class="reports-format-textarea" readonly>## Weekly CMF Report - {{platform}} - {{week}}
-
-1. Executive Summary (AI, 3 bullets)
-2. New CMF-tagged sightings (table: id, issue, replication rate, impact)
-3. Pending sightings likely to qualify next
-4. Closed this week (root cause + fixed SW version)
-5. Weekly changes / current workload
-6. Chart: CMF tag rate trend</textarea>
-                                <input type="file" id="reportsFormatFile" accept=".txt,.md,.csv,.json,.html" style="display:none" onchange="uploadReportsFormat(event)" />
-                                <div class="reports-format-actions">
-                                    <button type="button" class="modern-button" style="padding:6px 10px;" onclick="document.getElementById('reportsFormatFile').click()">Upload sample format</button>
-                                    <button type="button" id="reportsFormatEditBtn" class="modern-button" style="padding:6px 10px;" onclick="setReportsTemplateEditMode(true)">Edit format</button>
-                                    <button type="button" id="reportsFormatSaveBtn" class="modern-button" style="padding:6px 10px;" onclick="saveReportsFormatTemplate()" disabled>Save format</button>
-                                    <button type="button" class="modern-button" style="padding:6px 10px;" onclick="generateReportsFromTemplate()">Generate from format</button>
-                                    <span id="reportsFormatName" class="reports-format-subtitle" style="margin:0; display:none;"></span>
-                                </div>
-                            </div>
-
-                        </div>
-
                 <asp:DropDownList
                     ID="ddlTables"
                     runat="server"
@@ -31527,7 +31035,6 @@ Submit
                     <asp:Button ID="btnExportToExcel_des_summary" runat="server" Text="Export to Excel" OnClick="btnExportToExcel_Click_designsummary" CssClass="modern-button" />
                     <asp:Button ID="btnExportToExcel_cmf_pending" runat="server" Text="Export to Excel" OnClick="btnExportToExcel_Click_cmf_pending" CssClass="modern-button" />
                     <asp:Button ID="btnExportToExcel_oem" runat="server" Text="Export to Excel" OnClick="btnExportToExcel_Click_oem" CssClass="modern-button" Visible="false" />
-                    <asp:Button ID="btnShowGridView8" runat="server" Text="Reports &amp; Analytics" OnClick="btnShowGridView8_Click" CssClass="modern-button tab-pill" Visible="false" />
                     <asp:Button ID="btnShowGridView9" runat="server" Text="Config/CMF Rules" OnClick="btnShowGridView9_Click" CssClass="modern-button tab-pill" Visible="false" />
         
                 </div>
@@ -31576,7 +31083,6 @@ Submit
                         </div>
                     </div>
                 </aside>
-
                 <div id="aiDebugSummaryModalBg" class="ai-debug-modal-bg" onclick="closeAiDebugSummaryModal()"></div>
                 <section id="aiDebugSummaryModal" class="ai-debug-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="AI Debug Summary">
                     <header class="ai-debug-modal-header">
@@ -31598,8 +31104,7 @@ Submit
                             <button type="button" class="ai-debug-modal-close" onclick="closeAiDebugSummaryModal()" title="Close" aria-label="Close">&times;</button>
                         </div>
                     </header>
-                    <div class="ai-debug-modal-meta">
-                        <span class="ai-debug-meta-item">
+                    <div class="ai-debug-modal-metaitem">
                             <span class="ai-debug-meta-label">Sighting ID:</span>
                             <a id="aiDebugSummaryHsdLink" class="ai-debug-hsd-link" href="#" target="_blank" rel="noopener noreferrer" title="Open sighting in HSD">
                                 <span id="aiDebugSummaryIssueId">-</span>

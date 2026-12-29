@@ -19,9 +19,6 @@
     "cacheRefreshSeconds": 120,
     "skipCommentEndpointsWhenHistoryPresent": false
   },
-  "reports": {
-    "pythonExecutable": "C:\\Program Files\\Python314\\python.exe"
-  },
   "ui": {
     "syncfusionLicenseKey": "YOUR_SYNCFUSION_LICENSE_KEY"
   },

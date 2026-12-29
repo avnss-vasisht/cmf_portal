@@ -2691,8 +2691,6 @@ ORDER BY group_name, CAST(src.cp_id AS VARCHAR(64))";
         btnShowGridView5.Visible = false;
         btnShowGridView6.Visible = false;
         btnShowGridView7.Visible = false;
-        btnShowGridView8.Visible = false;
-        lnkNavReports.Visible = false;
 
         bool isAdminMode = ddlUserMode != null &&
             string.Equals(ddlUserMode.SelectedValue, "admin", StringComparison.OrdinalIgnoreCase);
@@ -2702,13 +2700,6 @@ ORDER BY group_name, CAST(src.cp_id AS VARCHAR(64))";
 
         if (ddlFocusedView != null)
         {
-            ListItem reportsItem = ddlFocusedView.Items.FindByValue("reports");
-            if (reportsItem != null)
-            {
-                reportsItem.Enabled = false;
-                reportsItem.Attributes["style"] = "display:none;";
-            }
-
             ListItem configItem = ddlFocusedView.Items.FindByValue("config");
             if (configItem != null)
             {
@@ -2786,13 +2777,11 @@ ORDER BY group_name, CAST(src.cp_id AS VARCHAR(64))";
         string navBaseClass = "portal-nav-link";
         btnShowGridView1.CssClass = baseClass;
         btnShowGridView4.CssClass = baseClass;
-        btnShowGridView8.CssClass = baseClass;
         btnShowGridView9.CssClass = baseClass;
         lnkNavHome.CssClass = navBaseClass;
         lnkNavCmfSummary.CssClass = navBaseClass;
         lnkNavIssueList.CssClass = navBaseClass;
         lnkNavPendingList.CssClass = navBaseClass;
-        lnkNavReports.CssClass = navBaseClass;
         lnkNavConfigRules.CssClass = navBaseClass;
         Session[ActiveFocusedTabSessionKey] = tabKey;
         SyncFocusedViewDropdown(tabKey);
@@ -2813,12 +2802,6 @@ ORDER BY group_name, CAST(src.cp_id AS VARCHAR(64))";
             btnShowGridView4.CssClass = baseClass + " is-active";
             lnkNavPendingList.CssClass = navBaseClass + " is-active";
             lblActiveViewTitle.Text = "CMF Pending";
-        }
-        else if (tabKey == "reports")
-        {
-            btnShowGridView8.CssClass = baseClass + " is-active";
-            lnkNavReports.CssClass = navBaseClass + " is-active";
-            lblActiveViewTitle.Text = "Reports & Analytics";
         }
         else if (tabKey == "config")
         {
@@ -3288,20 +3271,14 @@ ORDER BY group_name, CAST(src.cp_id AS VARCHAR(64))";
 
         overall_request_details.Visible = false;
         GridView_cmf_pending.Visible = false;
-        analyticsPanel.Visible = false;
         SetMainDataWrapperVisible(false);
         issueListHeaderPanel.Visible = false;
         fieldSelectorPanel.Visible = false;
         SetIssuePagerVisible(false);
         configRulesPanel.Visible = false;
-        reportsPlaceholderPanel.Visible = false;
 
         pane3.Visible = false;
         pane4.Visible = false;
-        pane1.Visible = false;
-        pane8.Visible = false;
-        pane9.Visible = false;
-
         btnExportToExcel.Visible = false;
         btnExportToExcel_cmf_pending.Visible = false;
     }
@@ -3334,15 +3311,12 @@ ORDER BY group_name, CAST(src.cp_id AS VARCHAR(64))";
         GridView_design_summary.Visible = false;
         GridView_component_summary.Visible = false;
         GridView_oem_summary.Visible = false;
-        analyticsPanel.Visible = false;
         SetMainDataWrapperVisible(false);
         issueListHeaderPanel.Visible = false;
         fieldSelectorPanel.Visible = false;
         cmf_pending_header_panel.Visible = false;
         SetIssuePagerVisible(false);
         configRulesPanel.Visible = false;
-        reportsPlaceholderPanel.Visible = false;
-
         pane1.Visible = false;
         pane2.Visible = false;
         pane3.Visible = false;
@@ -3376,7 +3350,6 @@ ORDER BY group_name, CAST(src.cp_id AS VARCHAR(64))";
 
         SetMainDataWrapperVisible(true);
         searchfilters.Visible = false;
-        analyticsPanel.Visible = false;
 
         overall_request_details.Visible = true;
         GridView_cmf_pending.Visible = false;
@@ -3392,7 +3365,6 @@ ORDER BY group_name, CAST(src.cp_id AS VARCHAR(64))";
 
         btnExportToExcel.Visible = true;
         btnExportToExcel_cmf_pending.Visible = false;
-        reportsPlaceholderPanel.Visible = false;
         configRulesPanel.Visible = false;
 
         InitializeSharedFilterPanel();
@@ -3412,7 +3384,6 @@ ORDER BY group_name, CAST(src.cp_id AS VARCHAR(64))";
 
         SetMainDataWrapperVisible(true);
         searchfilters.Visible = false;
-        analyticsPanel.Visible = false;
 
         overall_request_details.Visible = false;
         GridView_cmf_pending.Visible = true;
@@ -3428,7 +3399,6 @@ ORDER BY group_name, CAST(src.cp_id AS VARCHAR(64))";
 
         btnExportToExcel.Visible = false;
         btnExportToExcel_cmf_pending.Visible = true;
-        reportsPlaceholderPanel.Visible = false;
         configRulesPanel.Visible = false;
 
         InitializeSharedFilterPanel();
@@ -5932,7 +5902,6 @@ ORDER BY LTRIM(RTRIM(drivers))", con))
         }
 
         searchfilters.Visible = false;
-        analyticsPanel.Visible = false;
         SetMainDataWrapperVisible(true);
         // Show GridView1 and hide GridView2
         overall_request_details.Visible = true;
@@ -5964,7 +5933,6 @@ ORDER BY LTRIM(RTRIM(drivers))", con))
         cmf_pending_header_panel.Visible = false;
         SetIssuePagerVisible(true);
         configRulesPanel.Visible = false;
-        reportsPlaceholderPanel.Visible = false;
         // Show or hide the div based on your condition
         GridView_notes.Visible = false;
         GridView_comp.Visible = false;
@@ -5987,8 +5955,6 @@ ORDER BY LTRIM(RTRIM(drivers))", con))
     protected void btnShowGridView2_Click(object sender, EventArgs e)
     {
         searchfilters.Visible = false;
-        analyticsPanel.Visible = false;
-        // Show GridView2 and hide GridView1
         btnExportToExcel.Visible = false;
         btnExportToExcel_ig.Visible = false;
         btnExportToExcel_des.Visible = false;
@@ -6050,7 +6016,6 @@ ORDER BY LTRIM(RTRIM(drivers))", con))
         btnExportToExcel_ig.Visible = false;
         btnExportToExcel_des.Visible = false;
         btnExportToExcel_des_summary.Visible = false;
-        analyticsPanel.Visible = false;
         btnExportToExcel_cmf_pending.Visible = true;
         btnExportToExcel_oem.Visible = false;
         overall_request_details.Visible = false;
@@ -6080,7 +6045,6 @@ ORDER BY LTRIM(RTRIM(drivers))", con))
         cmf_pending_header_panel.Visible = false;
         SetIssuePagerVisible(false);
         configRulesPanel.Visible = false;
-        reportsPlaceholderPanel.Visible = false;
         BindGridView_cmf_pending();
         UpdateCmfPendingKpis();
         if (lnkPlatformDashboard != null)
@@ -6099,7 +6063,6 @@ ORDER BY LTRIM(RTRIM(drivers))", con))
         }
 
         searchfilters.Visible = false;
-        analyticsPanel.Visible = false;
         // Show GridView2 and hide GridView1
         btnExportToExcel.Visible = false;
         btnExportToExcel_ig.Visible = false;
@@ -6134,7 +6097,6 @@ ORDER BY LTRIM(RTRIM(drivers))", con))
     protected void btnShowGridView6_Click(object sender, EventArgs e)
     {
         searchfilters.Visible = false;
-        analyticsPanel.Visible = false;
         // Show GridView2 and hide GridView1
         btnExportToExcel.Visible = false;
 
@@ -6171,8 +6133,6 @@ ORDER BY LTRIM(RTRIM(drivers))", con))
     protected void btnShowGridView7_Click(object sender, EventArgs e)
     {
         searchfilters.Visible = false;
-        analyticsPanel.Visible = false;
-        // Show GridView2 and hide GridView1
         btnExportToExcel.Visible = false;
 
         btnExportToExcel_ig.Visible = false;
@@ -6206,15 +6166,6 @@ ORDER BY LTRIM(RTRIM(drivers))", con))
         BindGridView_oem_summary();
     }
 
-    // ================================================================
-    //  REPORTS & ANALYTICS TAB (REMOVED - REDIRECT TO HOME DASHBOARD)
-    // ================================================================
-
-    protected void btnShowGridView8_Click(object sender, EventArgs e)
-    {
-        btnShowHomeDashboard_Click(sender, e);
-    }
-
     protected void btnShowGridView9_Click(object sender, EventArgs e)
     {
         bool isAdminMode = IsAdminMode();
@@ -6240,7 +6191,6 @@ ORDER BY LTRIM(RTRIM(drivers))", con))
         GridView_comp.Visible = false;
         tptdefdiv.Visible = false;
         btnImportPopup.Visible = false;
-        analyticsPanel.Visible = false;
         fieldSelectorPanel.Visible = false;
         issueListHeaderPanel.Visible = false;
         SetIssuePagerVisible(false);
@@ -6278,7 +6228,6 @@ ORDER BY LTRIM(RTRIM(drivers))", con))
         SetIssuePagerVisible(false);
         LoadCmfRulesEditor();
         configRulesPanel.Visible = true;
-        reportsPlaceholderPanel.Visible = false;
         SetActiveFocusedTab("config");
         InitializeSharedFilterPanel();
     }
@@ -6399,12 +6348,6 @@ ORDER BY LTRIM(RTRIM(drivers))", con))
         }
 
         if (string.Equals(selectedView, "reports", StringComparison.OrdinalIgnoreCase))
-        {
-            btnShowGridView8_Click(sender, e);
-            return;
-        }
-
-        if (string.Equals(selectedView, "config", StringComparison.OrdinalIgnoreCase))
         {
             bool isAdminMode = IsAdminMode();
             if (isAdminMode)
@@ -7954,13 +7897,11 @@ ORDER BY LTRIM(RTRIM(drivers))", con))
             tptdefdiv.Visible = false;
             GridView_cmf_pending.Visible = false;
             btnImportPopup.Visible = false;
-            analyticsPanel.Visible = false;
             fieldSelectorPanel.Visible = true;
             issueListHeaderPanel.Visible = true;
             pane1.Visible = false;
             pane2.Visible = false;
             pane3.Visible = true;
-            pane4.Visible = false;
             pane5.Visible = false;
             pane6.Visible = false;
             pane7.Visible = false;
@@ -12058,147 +11999,6 @@ AND " + GetDashboardDateFilter().BuildPendingPredicate("pending_age_src");
         }
 
         return "HSD Live API response has failed. Please refresh the portal.";
-    }
-
-    [WebMethod(EnableSession = true)]
-    public static ReportsAssistantResponse GetReportsAssistantResponse(string prompt, string platform)
-    {
-        try
-        {
-            string resolvedPlatform = platform;
-            if (string.IsNullOrWhiteSpace(resolvedPlatform) && HttpContext.Current != null && HttpContext.Current.Session != null)
-            {
-                resolvedPlatform = HttpContext.Current.Session[IssuePendingPlatformSessionKey] as string;
-                if (string.IsNullOrWhiteSpace(resolvedPlatform))
-                {
-                    resolvedPlatform = HttpContext.Current.Session["selectedPlatform"] as string;
-                }
-            }
-
-            return ReportsAssistantService.ProcessPrompt(prompt, resolvedPlatform);
-        }
-        catch (Exception ex)
-        {
-            return new ReportsAssistantResponse
-            {
-                Success = false,
-                Message = "Reports assistant failed: " + ex.Message
-            };
-        }
-    }
-
-    [WebMethod(EnableSession = true)]
-    public static ReportsAssistantResponse SaveReportsTemplate(string template, string platform, string fileName = null)
-    {
-        try
-        {
-            string appDataRoot = HostingEnvironment.MapPath("~/App_Data/reports-assistant");
-            if (string.IsNullOrWhiteSpace(appDataRoot))
-            {
-                return new ReportsAssistantResponse { Success = false, Message = "Unable to resolve server storage path." };
-            }
-
-            string templatesDir = Path.Combine(appDataRoot, "templates");
-            Directory.CreateDirectory(templatesDir);
-
-            string safeName = string.IsNullOrWhiteSpace(fileName) ? "template.md" : Path.GetFileName(fileName);
-            string extension = Path.GetExtension(safeName);
-            if (string.IsNullOrWhiteSpace(extension))
-            {
-                safeName += ".md";
-            }
-            string stamp = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
-            string outPath = Path.Combine(templatesDir, "ALL_CMF_" + stamp + "_" + safeName);
-            File.WriteAllText(outPath, template ?? string.Empty, Encoding.UTF8);
-
-            return new ReportsAssistantResponse { Success = true, Message = "Template saved." };
-        }
-        catch (Exception ex)
-        {
-            return new ReportsAssistantResponse { Success = false, Message = "Unable to save template: " + ex.Message };
-        }
-    }
-
-    [WebMethod(EnableSession = true)]
-    public static ReportsAssistantResponse GenerateReportFromTemplate(string platform)
-    {
-        try
-        {
-            string appDataRoot = HostingEnvironment.MapPath("~/App_Data/reports-assistant");
-            string templatesDir = Path.Combine(appDataRoot ?? string.Empty, "templates");
-            if (!Directory.Exists(templatesDir))
-            {
-                return new ReportsAssistantResponse { Success = false, Message = "No saved templates found on server." };
-            }
-
-            string[] candidates = Directory.GetFiles(templatesDir, "ALL_CMF_*.*");
-            string templatePath = GetNewestTemplatePath(candidates);
-            if (string.IsNullOrWhiteSpace(templatePath) || !File.Exists(templatePath))
-            {
-                return new ReportsAssistantResponse { Success = false, Message = "No global report template found." };
-            }
-
-            string templateContent = File.ReadAllText(templatePath, Encoding.UTF8);
-            return ReportsAssistantService.GenerateFromTemplate(templateContent, string.Empty);
-        }
-        catch (Exception ex)
-        {
-            return new ReportsAssistantResponse { Success = false, Message = "Report generation failed: " + ex.Message };
-        }
-    }
-
-    [WebMethod(EnableSession = true)]
-    public static ReportsAssistantResponse GetSavedTemplate(string platform)
-    {
-        try
-        {
-            string appDataRoot = HostingEnvironment.MapPath("~/App_Data/reports-assistant");
-            string templatesDir = Path.Combine(appDataRoot ?? string.Empty, "templates");
-            if (!Directory.Exists(templatesDir))
-            {
-                return new ReportsAssistantResponse { Success = false, Message = "" };
-            }
-
-            string[] candidates = Directory.GetFiles(templatesDir, "ALL_CMF_*.*");
-            string templatePath = GetNewestTemplatePath(candidates);
-            if (string.IsNullOrWhiteSpace(templatePath) || !File.Exists(templatePath))
-            {
-                return new ReportsAssistantResponse { Success = false, Message = "" };
-            }
-
-            string templateContent = File.ReadAllText(templatePath, Encoding.UTF8);
-            return new ReportsAssistantResponse { Success = true, Message = templateContent };
-        }
-        catch
-        {
-            return new ReportsAssistantResponse { Success = false, Message = "" };
-        }
-    }
-
-    private static string GetNewestTemplatePath(string[] candidates)
-    {
-        if (candidates == null || candidates.Length == 0)
-        {
-            return null;
-        }
-
-        string newest = null;
-        DateTime newestTime = DateTime.MinValue;
-        foreach (string candidate in candidates)
-        {
-            if (string.IsNullOrWhiteSpace(candidate) || !File.Exists(candidate)) continue;
-            string extension = Path.GetExtension(candidate).ToLowerInvariant();
-            if (extension != ".md" && extension != ".txt" && extension != ".csv" && extension != ".json" && extension != ".html") continue;
-
-            DateTime writeTime = File.GetLastWriteTimeUtc(candidate);
-            if (newest == null || writeTime > newestTime)
-            {
-                newest = candidate;
-                newestTime = writeTime;
-            }
-        }
-
-        return newest;
     }
 
     //protected string CreateDuplicateLinks(object duplicateDetails)

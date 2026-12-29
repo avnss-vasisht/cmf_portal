@@ -523,7 +523,6 @@ function buildPopupFlowSnapshotHtml() {
         'homeCmfSummaryPanel',
         'issueTabShell',
         'pendingTabShell',
-        'analyticsPanel',
         'configRulesPanel'
     ];
 
