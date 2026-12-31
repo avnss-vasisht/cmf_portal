@@ -248,7 +248,6 @@ public partial class CMF_Web_portal : System.Web.UI.Page
     private const string PendingSummaryAgeThresholdSessionKey = "pendingSummaryAgeThresholdDays";
     private const int DefaultPendingSummaryAgeThresholdDays = 2;
     private const string ActiveFocusedTabSessionKey = "activeFocusedTab";
-    private const string UserModeSessionKey = "portalUserMode";
     private const string DashboardPlatformSessionKey = "dashboardSelectedPlatform";
     private const string IssuePendingPlatformSessionKey = "issuePendingSelectedPlatform";
     private const string PendingPlatformsSessionKey = "cmfPendingSelectedPlatforms";
@@ -2692,8 +2691,12 @@ ORDER BY group_name, CAST(src.cp_id AS VARCHAR(64))";
         btnShowGridView6.Visible = false;
         btnShowGridView7.Visible = false;
 
-        bool isAdminMode = ddlUserMode != null &&
-            string.Equals(ddlUserMode.SelectedValue, "admin", StringComparison.OrdinalIgnoreCase);
+        bool isAdminMode = IsAdminMode();
+
+        if (lblAdminModeBadge != null)
+        {
+            lblAdminModeBadge.Visible = isAdminMode;
+        }
 
         btnShowGridView9.Visible = isAdminMode;
         lnkNavConfigRules.Visible = isAdminMode;
@@ -2709,10 +2712,54 @@ ORDER BY group_name, CAST(src.cp_id AS VARCHAR(64))";
         }
     }
 
+    private string GetCurrentWindowsIdentityName()
+    {
+        try
+        {
+            if (Context != null && Context.User != null && Context.User.Identity != null && Context.User.Identity.IsAuthenticated)
+            {
+                return (Context.User.Identity.Name ?? string.Empty).Trim();
+            }
+        }
+        catch { }
+
+        return string.Empty;
+    }
+
+    private bool IsCurrentUserAdmin()
+    {
+        string rawIdentity = GetCurrentWindowsIdentityName();
+        if (string.IsNullOrWhiteSpace(rawIdentity))
+        {
+            return false;
+        }
+
+        string alias = rawIdentity.Contains("\\")
+            ? rawIdentity.Substring(rawIdentity.LastIndexOf('\\') + 1)
+            : rawIdentity;
+
+        string configured = ConfigurationManager.AppSettings["Portal:AdminUsers"] ?? string.Empty;
+        if (string.IsNullOrWhiteSpace(configured))
+        {
+            return false;
+        }
+
+        foreach (string item in configured.Split(new[] { ',', ';', ' ' }, StringSplitOptions.RemoveEmptyEntries))
+        {
+            string entry = item.Trim();
+            if (string.Equals(entry, rawIdentity, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(entry, alias, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private bool IsAdminMode()
     {
-        return ddlUserMode != null &&
-            string.Equals(ddlUserMode.SelectedValue, "admin", StringComparison.OrdinalIgnoreCase);
+        return IsCurrentUserAdmin();
     }
 
     protected override void OnPreRender(EventArgs e)
@@ -3243,6 +3290,99 @@ ORDER BY group_name, CAST(src.cp_id AS VARCHAR(64))";
         return "Good Evening";
     }
 
+    private static string GetTimeBasedGreetingEmoji()
+    {
+        int hour = DateTime.Now.Hour;
+
+        if (hour < 12)
+        {
+            return "\uD83C\uDF24\uFE0F";
+        }
+
+        if (hour < 17)
+        {
+            return "\u2600\uFE0F";
+        }
+
+        return "\uD83C\uDF19";
+    }
+
+    private string GetLoggedInUserDisplayName()
+    {
+        string rawIdentity = GetCurrentWindowsIdentityName();
+        if (string.IsNullOrWhiteSpace(rawIdentity))
+        {
+            return string.Empty;
+        }
+
+        string cacheKey = "cmf-user-display-name:" + rawIdentity.ToLowerInvariant();
+        string cached = HttpRuntime.Cache[cacheKey] as string;
+        if (!string.IsNullOrWhiteSpace(cached))
+        {
+            return cached;
+        }
+
+        string domainShort = string.Empty;
+        string alias = rawIdentity;
+        int slashIdx = rawIdentity.LastIndexOf('\\');
+        if (slashIdx >= 0 && slashIdx < rawIdentity.Length - 1)
+        {
+            domainShort = rawIdentity.Substring(0, slashIdx).Trim();
+            alias = rawIdentity.Substring(slashIdx + 1).Trim();
+        }
+
+        string resolvedName = string.Empty;
+        List<string> domainsToTry = new List<string>();
+        if (!string.IsNullOrWhiteSpace(domainShort))
+        {
+            domainsToTry.Add(domainShort + ".corp.intel.com");
+        }
+
+        foreach (string defaultDomain in new[] { "gar.corp.intel.com", "amr.corp.intel.com", "ccr.corp.intel.com", "ger.corp.intel.com" })
+        {
+            if (!domainsToTry.Exists(d => string.Equals(d, defaultDomain, StringComparison.OrdinalIgnoreCase)))
+            {
+                domainsToTry.Add(defaultDomain);
+            }
+        }
+
+        foreach (string domain in domainsToTry)
+        {
+            try
+            {
+                using (PrincipalContext ctx = new PrincipalContext(ContextType.Domain, domain))
+                using (UserPrincipal up = UserPrincipal.FindByIdentity(ctx, IdentityType.SamAccountName, alias))
+                {
+                    if (up != null)
+                    {
+                        if (!string.IsNullOrWhiteSpace(up.GivenName))
+                        {
+                            resolvedName = up.GivenName.Trim();
+                        }
+                        else if (!string.IsNullOrWhiteSpace(up.DisplayName))
+                        {
+                            resolvedName = up.DisplayName.Trim();
+                        }
+                        break;
+                    }
+                }
+            }
+            catch { }
+        }
+
+        if (string.IsNullOrWhiteSpace(resolvedName))
+        {
+            resolvedName = alias;
+        }
+
+        if (!string.IsNullOrWhiteSpace(resolvedName))
+        {
+            HttpRuntime.Cache.Insert(cacheKey, resolvedName, null, DateTime.UtcNow.AddHours(6), System.Web.Caching.Cache.NoSlidingExpiration);
+        }
+
+        return resolvedName;
+    }
+
     private void ShowWelcomeHome()
     {
         LoadCmfRulesEditor();
@@ -3257,14 +3397,19 @@ ORDER BY group_name, CAST(src.cp_id AS VARCHAR(64))";
             homeCmfSummaryPanel.Visible = false;
         }
 
-        if (lblWelcomeMode != null && ddlUserMode != null && ddlUserMode.SelectedItem != null)
+        if (lblWelcomeMode != null)
         {
-            lblWelcomeMode.Text = ddlUserMode.SelectedItem.Text;
+            lblWelcomeMode.Text = IsAdminMode() ? "Admin" : "Program Manager";
         }
 
         if (lblHomeGreeting != null)
         {
-            lblHomeGreeting.Text = GetTimeBasedGreeting();
+            string greeting = GetTimeBasedGreeting();
+            string emoji = GetTimeBasedGreetingEmoji();
+            string displayName = GetLoggedInUserDisplayName();
+            lblHomeGreeting.Text = string.IsNullOrWhiteSpace(displayName)
+                ? greeting + " " + emoji
+                : greeting + ", " + displayName + " " + emoji;
         }
 
         BindHomeDashboard();
@@ -5863,24 +6008,6 @@ ORDER BY LTRIM(RTRIM(drivers))", con))
         return display.Trim() + " Dashboard";
     }
 
-    protected void ddlUserMode_SelectedIndexChanged(object sender, EventArgs e)
-    {
-        if (ddlUserMode != null)
-        {
-            Session[UserModeSessionKey] = ddlUserMode.SelectedValue;
-        }
-
-        ApplyFocusedPortalMode();
-        if (IsAdminMode())
-        {
-            btnShowGridView9_Click(sender, e);
-            return;
-        }
-
-        ShowWelcomeHome();
-        SetActiveFocusedTab("home");
-    }
-
     protected void btnShowHomeDashboard_Click(object sender, EventArgs e)
     {
         ShowWelcomeHome();
@@ -7837,23 +7964,6 @@ ORDER BY LTRIM(RTRIM(drivers))", con))
         }
         //GridView_cmf_summary.RowCreated += GridView_cmf_summary_RowCreated;
 
-        if (ddlUserMode != null && !IsPostBack)
-        {
-            string persistedMode = Session[UserModeSessionKey] as string;
-            if (string.IsNullOrWhiteSpace(persistedMode))
-            {
-                persistedMode = "program_manager";
-                Session[UserModeSessionKey] = persistedMode;
-            }
-
-            ListItem persistedItem = ddlUserMode.Items.FindByValue(persistedMode);
-            if (persistedItem != null)
-            {
-                ddlUserMode.ClearSelection();
-                persistedItem.Selected = true;
-            }
-        }
-
         lnkAllDrivers.Visible = true;
         ApplyFocusedPortalMode();
         ApplyRuntimePlatformAvailability();
@@ -7862,24 +7972,6 @@ ORDER BY LTRIM(RTRIM(drivers))", con))
         {
             //EnrichNewUsers(); --to trigger enrichment of new users in the visit count table, can be commented out when not required
 
-            DateTime currentDate = DateTime.Now;
-            CultureInfo cultureInfo = CultureInfo.CurrentCulture;
-            int workWeekNumber = cultureInfo.Calendar.GetWeekOfYear(currentDate, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
-            WorkWeek = string.Format("WW'{0:D2}", workWeekNumber);
-
-            List<CmfPlatformDefinition> initialPlatforms = UpdatePlatformChipOrder();
-            string initialPlatform = initialPlatforms.Count > 0 ? initialPlatforms[0].TableName : DefaultPlatformTable;
-            ListItem defaultPlatformItem = ddlTables.Items.FindByValue(initialPlatform);
-            if (defaultPlatformItem != null)
-            {
-                ddlTables.ClearSelection();
-                defaultPlatformItem.Selected = true;
-            }
-
-            selectedPlatform = ResolvePlatformTable(ddlTables.SelectedValue);
-            Session["selectedPlatform"] = selectedPlatform;
-            Session[IssuePendingPlatformSessionKey] = selectedPlatform;
-            SetDashboardPlatformSelection(selectedPlatform);
             Session["isFirstLoad"] = null;
 
             btnExportToExcel.Visible = false;

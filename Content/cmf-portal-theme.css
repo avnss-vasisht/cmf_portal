@@ -2883,3 +2883,268 @@ body a:focus-visible {
     align-items: center;
     gap: 6px;
 }
+
+/* ============================================================
+   Fluid "Fit Any Screen" Dashboard Layout
+   Removes fixed 1880px / 1840px / 1836px pixel locks so both
+   Overall and Platform-Specific dashboards fill the viewport.
+   ============================================================ */
+html body form,
+html body .content-wrapper,
+html body .main-content,
+html body .portal-content,
+html body .page-content {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+
+html body #homeWelcomePanel,
+html body #homeWelcomePanel .ccip-dashboard {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+
+/* ---- Platform-Specific Top Layout ---- */
+html body #homeLegacyTopLayout.ccip-specific-top-layout {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    display: grid;
+    grid-template-columns: var(--cmf-summary-side-card-width, 135px) minmax(0, 1.55fr) minmax(300px, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+    box-sizing: border-box !important;
+}
+
+html body #homeLegacyTopLayout #homeLegacySummarySection {
+    display: contents !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+}
+
+html body #homeLegacyTopLayout #homeLegacySummarySection .overall-summary-side-card {
+    position: static !important;
+    grid-column: 1 !important;
+    grid-row: 1 / span 2 !important;
+    width: var(--cmf-summary-side-card-width, 135px) !important;
+    min-width: var(--cmf-summary-side-card-width, 135px) !important;
+    max-width: var(--cmf-summary-side-card-width, 135px) !important;
+    height: auto !important;
+    align-self: stretch !important;
+}
+
+html body #homeLegacyTopLayout #homeLegacySummarySection .overall-summary-card {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html body #homeLegacyTopLayout #homeLegacyOverview {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+}
+
+html body #homeLegacyTopLayout #homeLegacyOverview .ccip-dashboard-left {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.85fr) minmax(240px, 1fr) !important;
+    grid-template-rows: clamp(312px, 34vh, 420px) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html body #homeLegacyTopLayout #homeLegacyOverview .ccip-trend-card-inline.overall-trend-card,
+html body #homeLegacyTopLayout #homeLegacyOverview .ccip-component-slot,
+html body #homeLegacyTopLayout #homeLegacyOverview .ccip-inline-summary-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+}
+
+html body #homeLegacyTopLayout #homeLegacyAiHealthCard {
+    grid-column: 3 !important;
+    grid-row: 1 / span 2 !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+
+/* ---- Platform-Specific Bottom Tables Grid ---- */
+html body #homeLegacyTablesGrid {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+
+html body #homeLegacyTablesGrid .ccip-summary-canvas {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr) minmax(0, 1.7fr) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+
+html body #homeLegacyTablesGrid .ccip-summary-canvas .ccip-design-summary-card,
+html body #homeLegacyTablesGrid .ccip-inline-side-stack .ccip-inline-summary-card,
+html body #homeLegacyTablesGrid .ccip-inline-side-stack .ccip-inline-summary-card.ccip-milestone-summary-card,
+html body #homeLegacyTablesGrid .ccip-inline-side-stack .ccip-inline-summary-card.ccip-pending-summary-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: clamp(312px, 38vh, 460px) !important;
+    min-height: 312px !important;
+    max-height: none !important;
+    justify-self: stretch !important;
+    box-sizing: border-box !important;
+}
+
+/* ---- Overall Dashboard Layout ---- */
+html body #homeOverallLayoutV2.overall-layout-v2 {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    display: grid;
+    grid-template-columns: var(--cmf-summary-side-card-width, 135px) minmax(0, 1.55fr) minmax(300px, 1fr) !important;
+    grid-template-rows: auto auto auto !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
+}
+
+html body #homeOverallLayoutV2 > .overall-row-summary,
+html body #homeOverallLayoutV2 > .overall-row-second,
+html body #homeOverallLayoutV2 > .overall-row-third,
+html body #homeOverallLayoutV2 > .overall-ai-span-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+
+html body #homeOverallLayoutV2 > .overall-row-second {
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr) !important;
+}
+
+html body #homeOverallLayoutV2 > .overall-row-second .overall-trend-card,
+html body #homeOverallLayoutV2 > .overall-row-second .overall-pending-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: clamp(312px, 34vh, 420px) !important;
+    min-height: 312px !important;
+    max-height: none !important;
+    justify-self: stretch !important;
+}
+
+html body #homeOverallLayoutV2 > .overall-row-third {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) !important;
+}
+
+/* ---- Fluid Summary Metric Cards ---- */
+html body #homeOverallLayoutV2 #homeOverallSummaryFacts.overall-summary-facts,
+html body #homeLegacyTopLayout #homeSpecificSummaryFactsDashboard.overall-summary-facts,
+html body #homeLegacyTopLayout #homeSpecificSummaryFactsCmf.overall-summary-facts,
+html body #homeCmfSummaryPanel #homeSpecificSummaryFactsCmf.overall-summary-facts {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)) !important;
+    gap: 6px !important;
+    width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+html body #homeOverallSummaryFacts .overall-summary-fact,
+html body #homeSpecificSummaryFactsDashboard .overall-summary-fact,
+html body #homeSpecificSummaryFactsCmf .overall-summary-fact,
+html body #homeOverallSummaryFacts .overall-tpt-box,
+html body #homeSpecificSummaryFactsDashboard .overall-tpt-box,
+html body #homeSpecificSummaryFactsCmf .overall-tpt-box {
+    flex: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 117px !important;
+    max-height: none !important;
+    row-gap: 4px !important;
+    box-sizing: border-box !important;
+}
+
+html body .cmf-summary-value-stack {
+    gap: 6px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+}
+
+/* ---- Responsive stacking on narrower laptop / tablet screens ---- */
+@media (max-width: 1200px) {
+    html body #homeLegacyTopLayout.ccip-specific-top-layout,
+    html body #homeOverallLayoutV2.overall-layout-v2 {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto !important;
+    }
+
+    html body #homeLegacyTopLayout #homeLegacySummarySection .overall-summary-side-card,
+    html body #homeLegacyTopLayout #homeLegacySummarySection .overall-summary-card,
+    html body #homeLegacyTopLayout #homeLegacyOverview,
+    html body #homeLegacyTopLayout #homeLegacyAiHealthCard,
+    html body #homeOverallLayoutV2 > .overall-summary-side-card.overall-summary-side-span,
+    html body #homeOverallLayoutV2 > .overall-row-summary,
+    html body #homeOverallLayoutV2 > .overall-row-second,
+    html body #homeOverallLayoutV2 > .overall-row-third,
+    html body #homeOverallLayoutV2 > .overall-ai-span-card {
+        grid-column: 1 !important;
+        grid-row: auto !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+    }
+
+    html body #homeLegacyTopLayout #homeLegacyOverview .ccip-dashboard-left,
+    html body #homeLegacyTablesGrid .ccip-summary-canvas,
+    html body #homeOverallLayoutV2 > .overall-row-second,
+    html body #homeOverallLayoutV2 > .overall-row-third {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto !important;
+    }
+}
+
+/* ---- Read-only Admin badge in header (shown only for Portal:AdminUsers) ---- */
+.header-admin-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}

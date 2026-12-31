@@ -16278,7 +16278,7 @@ td:nth-child(odd), th:nth-child(odd) {
         border-radius: 0 !important;
         background: transparent !important;
         box-shadow: none !important;
-        max-height: min(62vh, 620px) !important;
+        max-height: none !important;
         min-height: 0 !important;
         overflow-x: auto !important;
         overflow-y: scroll !important;
@@ -16308,7 +16308,7 @@ td:nth-child(odd), th:nth-child(odd) {
         border-radius: 0 !important;
         background: transparent !important;
         box-shadow: none !important;
-        max-height: min(64vh, 640px) !important;
+        max-height: none !important;
         min-height: 0 !important;
         overflow: auto !important;
         scrollbar-gutter: stable !important;
@@ -16661,7 +16661,7 @@ td:nth-child(odd), th:nth-child(odd) {
     .issue-grid-inner {
         width: 100% !important;
         max-width: 100% !important;
-        max-height: min(62vh, 620px) !important;
+        max-height: none !important;
         min-height: 0 !important;
         overflow-x: auto !important;
         overflow-y: auto !important;
@@ -16678,7 +16678,7 @@ td:nth-child(odd), th:nth-child(odd) {
     }
 
     .cmf-pending-grid-wrap {
-        max-height: min(64vh, 640px) !important;
+        max-height: none !important;
         min-height: 0 !important;
         overflow-x: auto !important;
         overflow-y: auto !important;
@@ -16878,7 +16878,7 @@ td:nth-child(odd), th:nth-child(odd) {
     }
 
     #pendingTabShell .cmf-pending-grid-wrap {
-        max-height: min(64vh, 650px) !important;
+        max-height: none !important;
         border: 1px solid #e2e8f0 !important;
         border-radius: 0 0 10px 10px !important;
         background: #ffffff !important;
@@ -25249,6 +25249,21 @@ td:nth-child(odd), th:nth-child(odd) {
             }
         }
 
+        function computeFitTableMaxHeight(el, reservePx) {
+            if (!el || !el.getBoundingClientRect || el.offsetParent === null) {
+                return 'none';
+            }
+            var rect = el.getBoundingClientRect();
+            if (rect.width === 0 && rect.height === 0) {
+                return 'none';
+            }
+            var available = Math.floor(window.innerHeight - rect.top - reservePx);
+            if (available < 220) {
+                return '220px';
+            }
+            return available + 'px';
+        }
+
         function applyTableOnlyScroll() {
             var issueWrap = document.querySelector('.issue-grid-scroll');
             var issueInner = document.getElementById('issue-grid-inner');
@@ -25263,9 +25278,11 @@ td:nth-child(odd), th:nth-child(odd) {
             }
 
             if (issueInner) {
+                var issuePager = document.querySelector('.issue-pager-controls');
+                var issueReserve = (issuePager && issuePager.offsetHeight ? issuePager.offsetHeight : 48) + 28;
                 issueInner.style.setProperty('width', '100%', 'important');
                 issueInner.style.setProperty('max-width', '100%', 'important');
-                issueInner.style.setProperty('max-height', 'min(62vh, 620px)', 'important');
+                issueInner.style.setProperty('max-height', computeFitTableMaxHeight(issueInner, issueReserve), 'important');
                 issueInner.style.setProperty('min-height', '0', 'important');
                 issueInner.style.setProperty('overflow-x', 'auto', 'important');
                 issueInner.style.setProperty('overflow-y', 'auto', 'important');
@@ -25279,13 +25296,24 @@ td:nth-child(odd), th:nth-child(odd) {
             }
 
             if (pendingWrap) {
-                pendingWrap.style.setProperty('max-height', 'min(64vh, 640px)', 'important');
+                var pendingFooter = document.getElementById('cmfPendingPager') || document.querySelector('#pendingTabShell .portal-table-footer');
+                var pendingReserve = (pendingFooter && pendingFooter.offsetHeight ? pendingFooter.offsetHeight : 48) + 28;
+                pendingWrap.style.setProperty('max-height', computeFitTableMaxHeight(pendingWrap, pendingReserve), 'important');
                 pendingWrap.style.setProperty('min-height', '0', 'important');
                 pendingWrap.style.setProperty('overflow-x', 'auto', 'important');
                 pendingWrap.style.setProperty('overflow-y', 'auto', 'important');
                 pendingWrap.style.setProperty('scrollbar-gutter', 'auto', 'important');
             }
             requestAnimationFrame(formatIssueLongCells);
+        }
+
+        if (!window._cmfFitTableResizeBound) {
+            window._cmfFitTableResizeBound = true;
+            var _cmfFitTableResizeTimer = null;
+            window.addEventListener('resize', function () {
+                clearTimeout(_cmfFitTableResizeTimer);
+                _cmfFitTableResizeTimer = setTimeout(applyTableOnlyScroll, 120);
+            });
         }
 
         function bootstrapPortalLoadHooks() {
@@ -30098,7 +30126,7 @@ td:nth-child(odd), th:nth-child(odd) {
     <script src="Scripts/cmf-portal-main.js?v=20261208-filter-sync-v1"></script>
     <script src="Scripts/cmf-dashboard-insights.js?v=50"></script>
 
-    <link rel="stylesheet" href="Content/cmf-portal-theme.css?v=20261208-filter-sync-v1" />
+    <link rel="stylesheet" href="Content/cmf-portal-theme.css?v=20261231-fluid-dashboard-v5" />
     <link rel="stylesheet" href="Content/cmf-dashboard-insights.css?v=47" />
 
 </head>
@@ -30158,11 +30186,7 @@ td:nth-child(odd), th:nth-child(odd) {
             <span class="global-search-shortcut">Ctrl + K</span>
         </div>
         <div class="header-user-mode">
-            <label for="ddlUserMode">Mode</label>
-            <asp:DropDownList ID="ddlUserMode" runat="server" CssClass="header-mode-dropdown" AutoPostBack="true" OnSelectedIndexChanged="ddlUserMode_SelectedIndexChanged">
-                <asp:ListItem Text="Program Manager" Value="program_manager" />
-                <asp:ListItem Text="Admin" Value="admin" />
-            </asp:DropDownList>
+            <asp:Label ID="lblAdminModeBadge" runat="server" CssClass="header-admin-badge" Text="Admin" Visible="false" />
             <div class="portal-header-metadata">
                 <div class="portal-header-updated">Updated <asp:Label ID="lblHomeDashboardGeneratedAt" runat="server" /></div>
                 <asp:Label ID="session_count" runat="server" CssClass="portal-header-visits" Text="Total Visits: NA" />
